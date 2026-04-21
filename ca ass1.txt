@@ -1,0 +1,224 @@
+Q2. Design a simple ALU (4-bit or 8-bit) using Logisim
+
+🔹 Concept of ALU:
+
+An Arithmetic Logic Unit (ALU) is the core part of the CPU that performs arithmetic and logical operations.
+In this exercise, we need an ALU capable of performing ADD, SUB, AND, OR, XOR with output flags Zero and Carry.
+
+
+---
+
+🔹 Components Needed in Logisim:
+
+1. Adder/Subtractor Circuit
+
+A 4-bit (or 8-bit) adder circuit can be built using the Adder component.
+
+Subtraction can be implemented using 2’s complement: A - B = A + (2’s complement of B).
+
+This is done by inverting the input B and adding a carry-in of 1.
+
+
+
+2. Logic Gates
+
+AND Gate → A AND B
+
+OR Gate → A OR B
+
+XOR Gate → A XOR B
+
+
+
+3. Multiplexer (MUX)
+
+To select which operation’s result is passed to the output, we use a multiplexer.
+
+Example:
+
+000 → ADD
+
+001 → SUB
+
+010 → AND
+
+011 → OR
+
+100 → XOR
+
+
+
+
+4. Output Flags
+
+Zero Flag: Output = 1 if result = 0, else 0.
+
+Implemented using a 4-bit OR gate and a NOT gate.
+
+
+Carry Flag: Directly taken from the Adder’s carry-out.
+
+
+
+
+
+---
+
+🔹 Working of ALU in Logisim:
+
+1. Inputs: A (4-bit/8-bit), B (4-bit/8-bit), Control Signals (3-bit).
+
+
+2. Control selects which operation is executed using MUX.
+
+
+3. Arithmetic results (ADD/SUB) come from the adder circuit.
+
+
+4. Logical results come directly from AND/OR/XOR gates.
+
+
+5. Zero and Carry flags are generated and displayed.
+
+
+
+
+---
+
+🔹 Example Operations (for 4-bit):
+
+If A = 1010 (10), B = 0101 (5)
+
+ADD → 1111 (15)
+
+SUB → 0101 (5)
+
+AND → 0000
+
+OR → 1111
+
+XOR → 1111
+
+
+
+
+---
+
+✅ Final Output of Q2:
+In Logisim, the ALU design shows 2 inputs, a control selector, and outputs for Result (4-bit/8-bit), Zero flag, and Carry flag.
+
+
+---
+
+Q3. Design a Memory-Mapped I/O System in Logisim
+
+🔹 Concept of Memory-Mapped I/O:
+
+In memory-mapped I/O, input/output devices are assigned specific addresses in memory.
+
+The CPU can read/write from these addresses as if they are normal memory, but they control I/O devices instead.
+
+
+
+---
+
+🔹 System Design Requirements:
+
+We need a system that can:
+
+1. Read Switch Input
+
+
+2. Control LEDs
+
+
+3. Display Output (7-segment or other display)
+
+
+
+
+---
+
+🔹 Components Needed in Logisim:
+
+1. Switches → Act as input (binary values).
+
+
+2. LEDs → Used as output indicators.
+
+
+3. 7-Segment Display → Optional for numeric output.
+
+
+4. Memory (RAM/ROM) → Stores the data values.
+
+
+5. Decoder → To decode memory address and select whether CPU is accessing RAM or I/O device.
+
+
+6. Control Logic → Read/Write enable signals.
+
+
+
+
+---
+
+🔹 Step-by-Step Working:
+
+1. Assign Addresses
+
+Example:
+
+Address 0x01 → Switch Input
+
+Address 0x02 → LEDs Output
+
+Address 0x03 → Display Output
+
+
+
+
+2. Input (Switch Read)
+
+When CPU accesses address 0x01, the switch values are placed on the data bus.
+
+
+
+3. Output (LED Control)
+
+When CPU writes to address 0x02, the data goes to LEDs (turns ON/OFF based on binary value).
+
+
+
+4. Display Control
+
+When CPU writes to address 0x03, the data goes to a 7-segment decoder connected to the display.
+
+
+
+5. Address Decoder
+
+Ensures the right device is selected depending on the address.
+
+
+
+
+
+---
+
+🔹 Example:
+
+Switch = 1010 (input).
+
+CPU reads from 0x01 → gets 1010.
+
+CPU writes 1100 to 0x02 → LEDs light up in pattern 1100.
+
+CPU writes 0101 to 0x03 → Display shows 5.
+
+
+
+---
+
+✅ Final Output of Q3:
+In Logisim, the system will have a memory, decoder, switch block, LEDs, and display. Depending on the memory address accessed, the CPU can read from switches or control LEDs and display.
